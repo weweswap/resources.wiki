@@ -1,4 +1,4 @@
-# # WEWESwap Whitepaper V1
+# # WEWESwap Wiki
 
 😎 **WEWE love the yields**
 
