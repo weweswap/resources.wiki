@@ -1,156 +1,133 @@
-Welcome to # WEWESWAP Whitepaper V1 😎
+# # WEWESwap Whitepaper V1
 
-## Introduction
+😎 **WEWE love the yields**
 
-**Tagline:** WEWE love the yields
+### Concept
 
-**Objective:** To introduce WEWESwap's innovative approach to liquidity provision with WAMMv1, focusing on simplicity, passive management, and consistent stablecoin yields.
+WAMMv1 redefines LP Positions as "working assets" that earn yield, rather than static assets exposed to Impermanent Gains (IG). Users should view LP Positions similarly to real-world assets (e.g., businesses), which may appreciate or depreciate.
+
+Yield is accrued in USD stablecoins, perceived as "cash," ensuring users can realize yield in a stable asset.
 
 ## Strategy
 
-- **Deployment:** WEWESwap.com as a trial run with WAMMv1.
-- **Initial Pool:** WEWE-WETH
-- **Expansion:** USDT, and other memecoins.
+- **Deployment**: Initially deployed on [weweswap.com](http://weweswap.com) as WAMMv1.
+- **CHAOS Points**: Base.Univ3 positions will be migrated to WEWESwap to earn CHAOS points farming tokens.
+- **Initial Pool**: WEWE-USDC.
+- **Future Expansion**: Vampiring other DeFi protocols and meme coins.
 
 ## Overview
 
-### Goals of WAMMv1
+WAMMv1 aims to achieve:
+- **Simple UX**: Easy for users to enter and exit.
+- **Passive UX**: No active management required.
+- **Consistent Yield**: Paid in stable "cash" (USD stablecoins).
 
-- **Simple UX:** Easy for users to enter/leave.
-- **Passive UX:** No active management required.
-- **Consistent Yield:** Paid in stablecoins (USD).
-
-### Key Concept
-
-**LP Position Perception:** Transforming LP positions from asset-heavy to yield-generating working assets.
-
-## Problems with Existing AMM Designs
+## Problems
 
 ### UniV1/UniV2 AMM (CP)
 
-- Passive LP but not capital-efficient.
-- Yield accrued in the pool itself in multiple assets.
+- **Pros**: Passive LP with exposure to IL.
+- **Cons**: Not capital-efficient. Yield accrued in two assets within the pool.
 
 ### UniV3/UniV4 AMM (CLAMM)
 
-- Increased capital efficiency but with higher UX complexity.
-- **Challenges:** Multiple assets, price ranges, and active management.
+- **Pros**: Capital-efficient. Yield accrued outside the pool.
+- **Cons**: Increased UX complexity with price ranges, NFT Positions, and more. Requires:
+  - Multiple assets for entry.
+  - Understanding and selecting price ranges.
+  - Re-balancing LPs as they can go out of range.
+  - Yield in two tokens.
+  - Excessive pool choices leading to decision paralysis.
 
-### Key Issues
-
-- Complexity in asset management and decision-making.
-- Inefficiency and poor user experience for retail investors.
+**Challenge**: Create an AMM that caters to 100 million retail users with a simpler UX.
 
 ## Solution
 
-### Key Features
+To address the challenges:
+- **Easy Entry**: Simplified with a single asset (ZAP).
+- **Simple Pool Selection**: Avoid decision paralysis.
+- **Yield Management**: Accrued outside the pools and paid in USDC.
+- **Auto-Rebalancing**: Ensures users are always in range without active management.
 
-- **Easy Entry:** Single asset entry via ZAP.
-- **Simple Pool Selection:** Avoiding decision paralysis.
-- **Yield Accrual:** Outside of pools, paid in USDC.
-- **Auto-Rebalancing:** Passive management with automatic rebalancing.
+### Pool Types and Fee Structures
 
-### Pool Types and Characteristics
+Pools are paired with USDC, allowing rewards to be "zapped" back to USDC. The Zapper Aggregator selects pool types and price ranges based on asset type:
 
-- **STABLE:** e.g., USDT-USDC
-  - **Target Range:** +/- 1%
-  - **Fees:** 5bps
+- **STABLE**: `{USDT}-USDC` // ±1% range; 5bps
+- **BLUE-CHIP**: `{WETH}-USDC` // ±10% range; 30bps
+- **SMALL-CAP**: `{WEWE}-USDC` // ±50% range; 100bps
 
-- **BLUE-CHIP:** e.g., WETH-USDC
-  - **Target Range:** +/- 10%
-  - **Fees:** 30bps
+## LP Ownership in Pool
 
-- **SMALL-CAP:** e.g., WEWE-USDC
-  - **Target Range:** +/- 50%
-  - **Fees:** 100bps
+- **Bands**: Users add their working asset into a pool. The Liquidity Manager Contract distributes it into three bands (Narrow, Mid, Wide) of LP.
+- **Ownership**: Users receive ownership units of the total LP for the pool, tracking ownership of both principal and accrued yield.
 
-### LP Ownership in Pool
+## Auto-Rebalancer Bot
 
-#### Mechanics
+- **Re-balancing Rules**:
+  - Band must be out of range.
+  - Band must be moved back in range.
+  - Bot can charge up to 10bps for re-balancing.
+  - Leftovers are retained in the LM contract and can be collected at the next re-balance.
 
-- **Ownership:** Users receive units of the total LP for the pool.
-- **Liquidity Manager (LM) Contract:** Manages LP positions and ownership distribution.
+- **Price Movement**: If a band is out of range for over an hour, any bot can call the LM Contract to remove and rebalance the band, charging a fee and updating the band.
 
-#### Auto-Rebalancer Bot
+## Liquidity Bands
 
-- **Function:** Rebalances bands when out of range.
-- **Fee Structure:** Up to 10bps for rebalancing.
+Each pool has three bands with target price ranges:
 
-### Liquidity Bands
+- **StablePool - ±1%**
+  - **Narrow**: Lower 0.996, Upper 1.004
+  - **Mid**: Lower 0.99, Upper 1.01
+  - **Wide**: Lower 0.983, Upper 1.017
 
-#### Definitions
+- **Blue-Chip - ±10%**
+  - **Narrow**: Lower 0.96, Upper 1.04
+  - **Mid**: Lower 0.9, Upper 1.1
+  - **Wide**: Lower 0.83, Upper 1.17
 
-- **StablePool:** 1% Range
-- **Blue-Chip:** 10% Range
-- **Small-Cap:** 50% Range
+- **Small-Cap - ±50%**
+  - **Narrow**: Lower 0.8, Upper 1.2
+  - **Mid**: Lower 0.5, Upper 1.5
+  - **Wide**: Lower 0.3, Upper 1.7
 
-#### Bands and Ranges
+## Yield
 
-- **StablePool:**
-  - **Narrow:** 0.996 - 1.004
-  - **Mid:** 0.99 - 1.01
-  - **Wide:** 0.983 - 1.017
-
-- **Blue-Chip:**
-  - **Narrow:** 0.96 - 1.04
-  - **Mid:** 0.9 - 1.1
-  - **Wide:** 0.83 - 1.17
-
-- **Small-Cap:**
-  - **Narrow:** 0.8 - 1.2
-  - **Mid:** 0.5 - 1.5
-  - **Wide:** 0.3 - 1.7
-
-## Yield and Fees
-
-### Yield Accrual
-
-- **Currency:** USDC.
-- **Claiming:** Users can claim USDC yield at any time.
-
-### Fee Management
-
-- **Fee0:** USDC
-- **Fee1:** Regularly swapped
-- **Consolidation:** 5bps fee for consolidation calls.
+- **Fee Management**: All liquidity fees are paid back to the Liquidity Manager Contract and swapped to USDC. Users can claim their USDC yield at any time.
+- **Fee Shares**:
+  - **Fee0**: USDC
+  - **Fee1**: To be swapped regularly
+  - **consolidateFees()**: Callable by anyone with a 5bps charge
 
 ## Subsidies
 
-### CHAOS Points
+- **CHAOS Points**: Initial users earn CHAOS points, redeemable via the Liquidity Manager Contract. CHAOS points will be streamed with a decay function (half-life of 3 or 7 days).
 
-- **Purpose:** Bootstrap liquidity.
-- **Mechanism:** Points token redeemable via the LM Contract.
-- **Decay Function:** Gradual reduction of issuance over time.
+## Withdrawing
 
-## Withdrawal
+Users can withdraw their position anytime based on ownership units. Withdrawals are processed equally from all positions, swapped to one side if requested, and then withdrawn.
 
-- **Process:** Users withdraw based on ownership units, converted to one asset if requested.
+## Tokenized Vault or Not?
 
-## Tokenized Vaults
 
-### Considerations
-
-- **DeFi Composability:** Tokenized contracts facilitate lending.
-- **Future:** Tokenization for WAMMv2, not WAMMv1.
-
-## Implementation
-
-### Components
-
-- **LM Factory:** Generates LM contracts and holds master parameters.
-- **LM Contract:** Manages LP positions and liquidity.
-- **Subsidy Farming Contract:** Manages subsidy tokens.
 
 ### Infra
 
-- **Kyber Zap Aggregator:** Facilitates liquidity ZAP into LM Contracts.
-- **Krystal ALM Bot:** Re-balances liquidity.
-- **Uniswap V3:** Wrapped with fees swapped to USDC.
+- **Kyber Zap Aggregator**: Zaps liquidity into WAMMv1 LM Contracts.
+- **LM Contract**: Handles unequal tokens and refunds leftovers.
+- **Krystal ALM Bot**: Re-balances liquidity using internal LM contract logic.
+- **Uniswap V3**: Fees swapped to USDC and deposited into LM Contract.
 
 ## Frontend Interface
 
-- **Features:** Migrate, Pool, Swap, Earn.
+- **Migrate**: Transition liquidity.
+- **Pool**: Manage pool assets.
+- **Swap**: Exchange tokens.
+- **Earn**: Track and claim yield.
 
-# WEWESwap (WAMMv1) offers a user-friendly, passive AMM solution with concentrated liquidity, automatic rebalancing, and consistent USDC yield.
 
-Join us today! https://linktr.ee/weweonbase
+
+# WEWESwap (WAMMv1) is a super-simple passive AMM that combines Concentrated Liquidity, Auto-rebalancing, and a Liquidity Manager Contract. Users can "zap" in liquidity from any token, with yield accruing in USDC and claimable by users.
+
+Join us! https://linktr.ee/weweonbase
+
