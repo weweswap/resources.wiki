@@ -151,7 +151,6 @@ Welcome to # WEWESWAP Whitepaper V1 😎
 
 - **Features:** Migrate, Pool, Swap, Earn.
 
-## Conclusion
+# WEWESwap (WAMMv1) offers a user-friendly, passive AMM solution with concentrated liquidity, automatic rebalancing, and consistent USDC yield.
 
-**Summary:** WEWESwap (WAMMv1) offers a user-friendly, passive AMM solution with concentrated liquidity, automatic rebalancing, and consistent USDC yield.
-
+Join us today! https://linktr.ee/weweonbase
