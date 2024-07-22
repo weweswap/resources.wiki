@@ -4,7 +4,7 @@
 
 ### Concept
 
-WAMMv1 redefines LP Positions as "working assets" that earn yield, rather than static assets exposed to Impermanent Gains (IG). Users should view LP Positions similarly to real-world assets (e.g., businesses), which may appreciate or depreciate.
+WAMMv1 redefines LP Positions as "working assets" that earn yield and maximize Impermanent Gains (IG). Users should view LP Positions similarly to real-world assets (e.g., businesses), which may appreciate or depreciate.
 
 Yield is accrued in USD stablecoins, perceived as "cash," ensuring users can realize yield in a stable asset.
 
